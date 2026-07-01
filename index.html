@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drum & Bass Festival – La fiesta del ritmo mundial</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* --------------------------------------------------------------
+       Paleta de colores: azul eléctrico + índigo profundo
+       -------------------------------------------------------------- */
+    :root {
+      --color-primary: #0d47a1;   /* azul oscuro */
+      --color-accent:  #1e88e5;   /* azul eléctrico */
+      --color-dark:   #0a1f44;   /* índigo profundo */
+      --color-light:  #e3f2fd;   /* azul muy claro */
+      --color-white:  #ffffff;
+      --color-black:  #000000;
+    }
+
+    /* --------------------------------------------------------------
+       Reset y tipografía
+       -------------------------------------------------------------- */
+    *, *::before, *::after { box-sizing: border-box; margin:0; padding:0; }
+    body {
+      font-family: 'Roboto', sans-serif;
+      line-height: 1.6;
+      color: var(--color-white);
+      background: var(--color-dark);
+    }
+    h1, h2, h3, h4 { font-family: 'Orbitron', sans-serif; }
+    a { text-decoration: none; color: inherit; }
+
+    /* --------------------------------------------------------------
+       Navbar fija con blur
+       -------------------------------------------------------------- */
+    .navbar {
+      position: fixed;
+      top:0; left:0; right:0;
+      height: 70px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 2rem;
+      background: rgba(13,71,161,0.7);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+    }
+    .navbar .logo { height:45px; }
+    .navbar ul { display:flex; gap:1.5rem; list-style:none; }
+    .navbar li { font-weight:500; }
+    .navbar a:hover { color: var(--color-accent); }
+    .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; }
+    .hamburger span { width:25px; height:3px; background:#fff; }
+
+    /* --------------------------------------------------------------
+       Hero espectacular
+       -------------------------------------------------------------- */
+    .hero {
+      height: 100vh;
+      min-height: 800px;
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-dark) 100%);
+      position:relative;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      overflow:hidden;
+    }
+    .hero::before {
+      content:"";
+      position:absolute;
+      inset:0;
+      background:url('static/img/ia_1.png') center/cover no-repeat;
+      opacity:0.35;
+      z-index:0;
+    }
+    .hero .content {
+      position:relative;
+      z-index:1;
+      max-width:900px;
+      padding:0 1rem;
+    }
+    .hero h1 {
+      font-size:4rem;
+      font-weight:700;
+      text-shadow:2px 2px 8px rgba(0,0,0,0.7);
+      background: linear-gradient(45deg, var(--color-accent), var(--color-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      margin:1.5rem 0;
+      font-size:1.25rem;
+      color: var(--color-light);
+    }
+    .hero .cta {
+      display:inline-block;
+      padding:0.75rem 2rem;
+      background: var(--color-accent);
+      color:#fff;
+      font-weight:600;
+      border-radius:30px;
+      transition:transform 0.3s, box-shadow 0.3s;
+    }
+    .hero .cta:hover {
+      transform:scale(1.05);
+      box-shadow:0 0 15px var(--color-accent);
+    }
+
+    /* --------------------------------------------------------------
+       Secciones generales
+       -------------------------------------------------------------- */
+    section { padding:4rem 2rem; }
+    .section-title {
+      text-align:center;
+      margin-bottom:3rem;
+      font-size:2.5rem;
+      color: var(--color-primary);
+    }
+    .section-title::after {
+      content:"";
+      display:block;
+      width:80px;
+      height:4px;
+      background: var(--color-accent);
+      margin:0.5rem auto;
+    }
+
+    /* --------------------------------------------------------------
+       Sobre Nosotros
+       -------------------------------------------------------------- */
+    .about { background: var(--color-dark); color: var(--color-light); }
+    .about .grid { display:grid; gap:2rem; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); }
+    .about img { width:100%; border-radius:12px; }
+
+    /* --------------------------------------------------------------
+       Tarjetas de Servicios
+       -------------------------------------------------------------- */
+    .services { background: var(--color-light); color: var(--color-dark); }
+    .services .grid {
+      display:grid;
+      gap:2rem;
+      grid-template-columns:repeat(auto-fit, minmax(280px,1fr));
+    }
+    .card {
+      background:#fff;
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow:0 4px 12px rgba(0,0,0,0.1);
+      transition:transform 0.3s, box-shadow 0.3s;
+    }
+    .card:hover {
+      transform:translateY(-8px);
+      box-shadow:0 12px 24px rgba(0,0,0,0.2);
+    }
+    .card img { width:100%; height:200px; object-fit:cover; }
+    .card-body { padding:1.5rem; }
+    .card-body h3 { margin:0 0 .5rem; font-size:1.5rem; color: var(--color-primary); }
+    .card-body p { margin:0 0 1rem; font-size:1rem; color:#333; }
+    .price { font-weight:600; font-size:1.2rem; color: var(--color-accent); }
+
+    /* --------------------------------------------------------------
+       Por Qué Elegirnos
+       -------------------------------------------------------------- */
+    .why { background: var(--color-primary); color:#fff; }
+    .why .grid {
+      display:flex;
+      flex-direction:column;
+      gap:2rem;
+    }
+    .why .item {
+      display:flex;
+      align-items:center;
+      gap:1rem;
+    }
+    .why .item i {
+      font-size:2rem;
+      color: var(--color-accent);
+    }
+
+    /* --------------------------------------------------------------
+       Estadísticas con contadores
+       -------------------------------------------------------------- */
+    .stats { background: var(--color-dark); color: var(--color-light); text-align:center; }
+    .stats .grid {
+      display:grid;
+      gap:2rem;
+      grid-template-columns:repeat(auto-fit, minmax(200px,1fr));
+    }
+    .stat-number { font-size:3rem; font-weight:700; color: var(--color-accent); }
+    .stat-label { font-size:1.2rem; margin-top:.5rem; }
+
+    /* --------------------------------------------------------------
+       Contacto
+       -------------------------------------------------------------- */
+    .contact { background: var(--color-light); color: var(--color-dark); }
+    .contact form {
+      max-width:600px;
+      margin:0 auto;
+      display:flex;
+      flex-direction:column;
+      gap:1rem;
+    }
+    .contact input, .contact textarea {
+      padding:0.75rem;
+      border:1px solid #ccc;
+      border-radius:8px;
+      font-family:inherit;
+    }
+    .contact button {
+      padding:0.75rem;
+      background: var(--color-accent);
+      color:#fff;
+      border:none;
+      border-radius:8px;
+      font-weight:600;
+      cursor:pointer;
+      transition:background 0.3s;
+    }
+    .contact button:hover { background: var(--color-primary); }
+
+    /* --------------------------------------------------------------
+       Footer completo
+       -------------------------------------------------------------- */
+    footer {
+      background: var(--color-dark);
+      color: var(--color-light);
+      padding:3rem 2rem;
+      display:grid;
+      gap:2rem;
+      grid-template-columns:repeat(auto-fit, minmax(200px,1fr));
+    }
+    footer .logo { height:50px; }
+    footer a:hover { color: var(--color-accent); }
+
+    /* --------------------------------------------------------------
+       Botón flotante WhatsApp
+       -------------------------------------------------------------- */
+    .whatsapp-float {
+      position:fixed;
+      bottom:20px;
+      right:20px;
+      background:#25D366;
+      width:60px;
+      height:60px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow:0 2px 10px rgba(0,0,0,0.3);
+      z-index:1000;
+      cursor:pointer;
+      transition:transform .3s;
+    }
+    .whatsapp-float:hover { transform:scale(1.1); }
+    .whatsapp-float img { width:35px; height:35px; }
+
+    /* --------------------------------------------------------------
+       Responsividad móvil (mobile‑first)
+       -------------------------------------------------------------- */
+    @media (max-width:768px) {
+      .navbar ul { display:none; flex-direction:column; background:rgba(13,71,161,0.9); position:absolute; top:70px; right:0; width:200px; padding:1rem; }
+      .navbar .hamburger { display:flex; }
+      .navbar.active ul { display:flex; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav class="navbar">
+    <img src="static/img/ia_2.png" alt="Logo Drum & Bass Festival" class="logo">
+    <ul>
+      <li><a href="#hero">Inicio</a></li>
+      <li><a href="#about">Sobre Nosotros</a></li>
+      <li><a href="#services">Servicios</a></li>
+      <li><a href="#why">Por Qué Elegirnos</a></li>
+      <li><a href="#contact">Contacto</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero" id="hero">
+    <div class="content">
+      <h1>Drum &amp; Bass Festival</h1>
+      <p>Sumérgete en la vibra rítmica del festival más electrizante del planeta. Artistas de primer nivel, beats pulsantes y una atmósfera que no olvidarás.</p>
+      <a href="https://wa.me/[TU WHATSAPP]" class="cta">¡Reserva tu entrada ahora!</a>
+    </div>
+  </section>
+
+  <!-- ==================== SOBRE NOSOTROS ==================== -->
+  <section class="about" id="about">
+    <h2 class="section-title">Sobre Nosotros</h2>
+    <div class="grid">
+      <div>
+        <p>El Drum &amp; Bass significa riqueza cultural. La unión de muchísimos países, distintas influencias culturales, libertad y, sobre todo, una increíble base infraestructural en la que el drum and bass se ha sostenido desde sus inicios.</p>
+        <p>Mientras que géneros como el dubstep o el trap tuvieron sus altibajos, el drum and bass se ha mantenido siempre lineal a base de nuevas tendencias, nuevos artistas y muchísimas ciudades ofreciendo una gran variedad de subgéneros.</p>
+        <p>Con una faceta underground que cualquier género envidiaría, el drum and bass está, y ha estado siempre, en un constante ascenso en el panorama de la música electrónica sin perder ni un solo ápice de su esencia.</p>
+      </div>
+      <img src="static/img/ia_3.png" alt="Escena del festival">
+    </div>
+  </section>
+
+  <!-- ==================== SERVICIOS / PRODUCTOS ==================== -->
+  <section class="services" id="services">
+    <h2 class="section-title">Servicios &amp; Entradas</h2>
+    <div class="grid">
+      <!-- Tarjeta 1 -->
+      <div class="card">
+        <img src="static/img/imagen_1.png" alt="Entrada General">
+        <div class="card-body">
+          <h3>Entrada General</h3>
+          <p>Acceso a todas las áreas del festival, sonido de alta fidelidad y zona de baile principal.</p>
+          <div class="price">$120</div>
+        </div>
+      </div>
+      <!-- Tarjeta 2 -->
+      <div class="card">
+        <img src="static/img/imagen_2.png" alt="Entrada VIP">
+        <div class="card-body">
+          <h3>Entrada VIP</h3>
+          <p>Acceso exclusivo a zona lounge, barra premium y vista privilegiada del escenario principal.</p>
+          <div class="price">$250</div>
+        </div>
+      </div>
+      <!-- Tarjeta 3 -->
+      <div class="card">
+        <img src="static/img/imagen_3.png" alt="Pase de 3 Días">
+        <div class="card-body">
+          <h3>Pase de 3 Días</h3>
+          <p>Vive la experiencia completa del festival con acceso ilimitado durante los tres días.</p>
+          <div class="price">$300</div>
+        </div>
+      </div>
+      <!-- Tarjeta 4 -->
+      <div class="card">
+        <img src="static/img/imagen_4.png" alt="Merchandising Oficial">
+        <div class="card-body">
+          <h3>Merch Oficial</h3>
+          <p>Camisas, gorras y accesorios con el branding del festival. Calidad premium.</p>
+          <div class="price">$45</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ESTADÍSTICAS ==================== -->
+  <section class="stats" id="stats">
+    <h2 class="section-title">Nuestro Impacto</h2>
+    <div class="grid">
+      <div>
+        <div class="stat-number" data-target="10">0</div>
+        <div class="stat-label">Años de Experiencia</div>
+      </div>
+      <div>
+        <div class="stat-number" data-target="150">0</div>
+        <div class="stat-label">Artistas Internacionales</div>
+      </div>
+      <div>
+        <div class="stat-number" data-target="50000">0</div>
+        <div class="stat-label">Asistentes Totales</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== POR QUÉ ELEGIRNOS ==================== -->
+  <section class="why" id="why">
+    <h2 class="section-title">¿Por Qué Elegirnos?</h2>
+    <div class="grid">
+      <div class="item">
+        <i>⚡</i>
+        <div>
+          <h4>Sonido de Alta Calidad</h4>
+          <p>Equipamiento de última generación para una experiencia auditiva inigualable.</p>
+        </div>
+      </div>
+      <div class="item">
+        <i>🌍</i>
+        <div>
+          <h4>Line‑up Internacional</h4>
+          <p>Los mejores DJs y productores del mundo, seleccionados para ti.</p>
+        </div>
+      </div>
+      <div class="item">
+        <i>🎉</i>
+        <div>
+          <h4>Ambiente Único</h4>
+          <p>Escenarios inmersivos, luces LED y visuales que hacen vibrar cada beat.</p>
+        </div>
+      </div>
+      <div class="item">
+        <i>🤝</i>
+        <div>
+          <h4>Compromiso con la Comunidad</h4>
+          <p>Apoyamos iniciativas locales y fomentamos la cultura electrónica.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACTO ==================== -->
+  <section class="contact" id="contact">
+    <h2 class="section-title">Contacto</h2>
+    <form id="contactForm">
+      <input type="text" name="name" placeholder="Tu nombre" required>
+      <input type="email" name="email" placeholder="Tu email" required>
+      <input type="tel" name="phone" placeholder="Tu teléfono (opcional)">
+      <textarea name="message" rows="5" placeholder="¿En qué podemos ayudarte?" required></textarea>
+      <button type="submit">Enviar Mensaje</button>
+    </form>
+    <p style="margin-top:2rem; text-align:center;">
+      Teléfono: <strong>no disponible</strong> &nbsp;|&nbsp;
+      Email: <strong>no disponible</strong>
+    </p>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer>
+    <div>
+      <img src="static/img/ia_5.png" alt="Logo Footer" class="logo">
+      <p>Drum &amp; Bass Festival – La fiesta del ritmo mundial.</p>
+    </div>
+    <div>
+      <h4>Enlaces Rápidos</h4>
+      <ul>
+        <li><a href="#hero">Inicio</a></li>
+        <li><a href="#about">Sobre Nosotros</a></li>
+        <li><a href="#services">Servicios</a></li>
+        <li><a href="#contact">Contacto</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Redes Sociales</h4>
+      <p>Actualmente no disponemos de redes sociales.</p>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <p>&copy; 2025 Drum &amp; Bass Festival. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- ==================== BOTÓN WHATSAPP FLOTA ==================== -->
+  <a href="https://wa.me/[TU WHATSAPP]" class="whatsapp-float" target="_blank" aria-label="WhatsApp">
+    <img src="static/img/ia_6.png" alt="WhatsApp">
+  </a>
+
+  <!-- ==============================================================
+       Scripts: Intersección, Contadores, Menú Hamburguesa, Formulario
+       ============================================================== -->
+  <script>
+    // ---------- Menú hamburguesa ----------
+    const hamburger = document.getElementById('hamburger');
+    const navbar = document.querySelector('.navbar');
+    hamburger.addEventListener('click', () => {
+      navbar.classList.toggle('active');
+    });
+
+    // ---------- Fade‑in on scroll ----------
+    const observerOptions = {
+      threshold: 0.1
+    };
+    const fadeInObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('fade-in');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+    document.querySelectorAll('section').forEach(sec => {
+      sec.classList.add('pre-fade');
+      fadeInObserver.observe(sec);
+    });
+
+    // ---------- CSS para animación fade ----------
+    const style = document.createElement('style');
+    style.textContent = `
+      .pre-fade { opacity:0; transform:translateY(30px); transition:opacity .8s ease-out, transform .8s ease-out; }
+      .fade-in { opacity:1; transform:translateY(0); }
+    `;
+    document.head.appendChild(style);
+
+    // ---------- Contadores animados ----------
+    const counters = document.querySelectorAll('.stat-number');
+    const counterObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          const el = entry.target;
+          const target = +el.getAttribute('data-target');
+          let current = 0;
+          const increment = Math.ceil(target / 120);
+          const update = () => {
+            current += increment;
+            if(current > target) current = target;
+            el.textContent = current.toLocaleString();
+            if(current < target) requestAnimationFrame(update);
+          };
+          update();
+          observer.unobserve(el);
+        }
+      });
+    }, {threshold:0.6});
+    counters.forEach(counter => counterObserver.observe(counter));
+
+    // ---------- Envío de formulario (simulado) ----------
+    const form = document.getElementById('contactForm');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      alert('¡Gracias! Tu mensaje ha sido enviado (simulación).');
+      form.reset();
+    });
+  </script>
+</body>
+</html>
